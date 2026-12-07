@@ -640,6 +640,7 @@
         <label for="campo-whatsapp">WhatsApp<input id="campo-whatsapp" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" enterkeyhint="next" placeholder="(00) 00000-0000" required></label>
         <label for="campo-email">E-mail<input id="campo-email" type="email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="voce@empresa.com.br" required></label>
         <label for="campo-detalhes">O que você precisa? (opcional)<textarea id="campo-detalhes" name="detalhes" enterkeyhint="send" placeholder="Ex.: controlar vendas, integrar com WhatsApp ou criar um app"></textarea></label>
+        <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn" type="submit">Solicitar orçamento</button>
         <p id="msg" role="status" aria-live="polite"></p>
       </form>
@@ -665,6 +666,7 @@
   <div class="wrap">&copy; 2026 Inovis Tech. Tecnologia simples, rápida e feita para gerar resultado.</div>
 </footer>
 
+<script src="config.js"></script>
 <script>
 // Menu responsivo para dispositivos móveis (Android / iOS)
 (function(){
@@ -807,21 +809,30 @@
 })();
 
 // Destino dos pedidos de orçamento (somente números, com DDI e DDD. Ex.: 5511999999999)
-var WHATSAPP_DESTINO = "";
+var CFG = window.INOVIS_CONFIG || {};
 document.getElementById("orcamento").addEventListener("submit", function(e){
   e.preventDefault();
-  var f=e.target, msg=document.getElementById("msg");
+  var f=e.target, msg=document.getElementById("msg"), btn=f.querySelector("button[type=submit]");
   var nome=f.nome.value.trim(), zap=f.whatsapp.value.replace(/\D/g,""), mail=f.email.value.trim(), det=f.detalhes ? f.detalhes.value.trim() : "";
   var escolhidos=[].map.call(document.querySelectorAll(".chip[aria-pressed='true']"),function(c){return c.dataset.value;});
   msg.className="err";
+  if(f.site && f.site.value){return;}
   if(nome.length<2){msg.textContent="Informe seu nome.";return;}
   if(zap.length<10||zap.length>13){msg.textContent="Informe um WhatsApp válido com DDD.";return;}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){msg.textContent="Informe um e-mail válido.";return;}
-  if(!WHATSAPP_DESTINO){msg.textContent="Envio indisponível no momento. Tente novamente mais tarde.";return;}
-  var t="Olá! Gostaria de solicitar um orçamento.\nNome: "+nome+"\nWhatsApp: "+f.whatsapp.value.trim()+"\nE-mail: "+mail+(escolhidos.length ? "\nSoluções: "+escolhidos.join(", ") : "")+(det ? "\nProjeto: "+det : "");
-  window.open("https://wa.me/"+WHATSAPP_DESTINO+"?text="+encodeURIComponent(t),"_blank","noopener");
-  msg.className="ok";msg.textContent="Pronto! Finalize o envio no WhatsApp.";f.reset();
-  document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false");});
+  if(!CFG.SUPABASE_URL||!CFG.SUPABASE_ANON_KEY){msg.textContent="Envio indisponível no momento. Tente novamente mais tarde.";return;}
+  btn.disabled=true; msg.className=""; msg.textContent="Enviando...";
+  fetch(CFG.SUPABASE_URL+"/rest/v1/leads",{
+    method:"POST",
+    headers:{"apikey":CFG.SUPABASE_ANON_KEY,"Authorization":"Bearer "+CFG.SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+    body:JSON.stringify({nome:nome,whatsapp:f.whatsapp.value.trim(),email:mail,solucoes:escolhidos.join(", ")||null,detalhes:det||null})
+  }).then(function(r){
+    if(!r.ok) throw new Error("falha");
+    msg.className="ok"; msg.textContent="Recebemos seu pedido! Entraremos em contato em breve.";
+    f.reset(); document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false");});
+  }).catch(function(){
+    msg.className="err"; msg.textContent="Não foi possível enviar agora. Tente novamente.";
+  }).then(function(){btn.disabled=false;});
 });
 </script>
 </body>

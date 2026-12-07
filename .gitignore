@@ -1,0 +1,6 @@
+# Segredos e arquivos locais (nunca commitar)
+.env
+.env.*
+!.env.example
+config.js
+node_modules/

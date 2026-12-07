@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Admin | Inovis Tech</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#050505;color:#f2f5fa;line-height:1.5;min-height:100vh}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  header{border-bottom:1px solid #121214;position:sticky;top:0;background:#050505;z-index:5}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+  h1{font-size:1.05rem;font-weight:700}h1 span{color:#4d8bff}
+  button,input,select{font-family:inherit;font-size:16px}
+  .btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer;min-height:44px}
+  .btn.ghost{background:transparent;border:1px solid #222;color:#d7deea}
+  .btn:disabled{opacity:.6}
+  input,select{background:#000;border:1px solid #1f1f23;color:#f2f5fa;border-radius:10px;padding:12px 14px;min-height:46px;width:100%}
+  input:focus,select:focus{outline:2px solid #2f6bff;border-color:transparent}
+  #login{max-width:380px;margin:12vh auto 0;background:#08080a;border:1px solid #17171d;border-radius:20px;padding:26px;display:grid;gap:14px}
+  #login h2{font-size:1.3rem}
+  label{display:grid;gap:6px;font-size:.9rem;color:#8d95a3}
+  .msg{min-height:1.3em;font-size:.9rem;color:#f87171}
+  #painel{display:none;padding:22px 0 60px}
+  .tools{display:grid;gap:10px;grid-template-columns:1fr;margin-bottom:14px}
+  @media(min-width:640px){.tools{grid-template-columns:1fr 180px auto}}
+  .count{color:#8d95a3;font-size:.9rem;margin:6px 0 14px}
+  .lead{background:#08080a;border:1px solid #15151a;border-radius:16px;padding:16px;margin-bottom:12px;display:grid;gap:8px}
+  .lead-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+  .lead strong{font-size:1.02rem}
+  .date{color:#6b7280;font-size:.8rem}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row a{color:#6ea2ff;text-decoration:none;border:1px solid #1b2538;border-radius:99px;padding:5px 12px;font-size:.85rem;word-break:break-all}
+  .row a:hover{background:rgba(47,107,255,.12)}
+  .tag{display:inline-block;font-size:.75rem;color:#9db4d6;border:1px solid #1f2a3d;border-radius:99px;padding:3px 10px}
+  .det{color:#aab2c0;font-size:.92rem;white-space:pre-wrap;word-break:break-word}
+  .lead-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .lead-actions select{width:auto;min-height:40px;padding:8px 12px}
+  .del{background:transparent;border:1px solid #3a1d1d;color:#f87171;border-radius:10px;padding:8px 12px;min-height:40px;cursor:pointer}
+  .empty{text-align:center;color:#8d95a3;padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Inovis<span>Tech</span> &middot; Admin</h1>
+    <button class="btn ghost" id="sair" type="button" hidden>Sair</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="login" autocomplete="on">
+    <h2>Entrar</h2>
+    <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
+    <label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit" id="entrar">Entrar</button>
+    <p class="msg" id="loginMsg" role="status"></p>
+  </form>
+
+  <section id="painel" aria-label="Leads recebidos">
+    <div class="tools">
+      <input id="busca" type="search" placeholder="Buscar por nome, e-mail ou WhatsApp">
+      <select id="filtro" aria-label="Filtrar por status">
+        <option value="">Todos os status</option>
+        <option value="novo">Novos</option>
+        <option value="contatado">Contatados</option>
+        <option value="fechado">Fechados</option>
+      </select>
+      <button class="btn ghost" id="atualizar" type="button">Atualizar</button>
+    </div>
+    <p class="count" id="count"></p>
+    <div id="lista"></div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var C=window.INOVIS_CONFIG||{}, URL_=C.SUPABASE_URL, KEY=C.SUPABASE_ANON_KEY;
+  var $=function(id){return document.getElementById(id)};
+  var token=null, leads=[];
+
+  function headers(auth){
+    var h={apikey:KEY,"Content-Type":"application/json"};
+    h.Authorization="Bearer "+(auth||KEY); return h;
+  }
+  function loadSession(){try{return JSON.parse(sessionStorage.getItem("inovis_admin")||"null")}catch(e){return null}}
+  function saveSession(v){try{v?sessionStorage.setItem("inovis_admin",JSON.stringify(v)):sessionStorage.removeItem("inovis_admin")}catch(e){}}
+
+  function showPanel(on){
+    $("login").style.display=on?"none":"grid";
+    $("painel").style.display=on?"block":"none";
+    $("sair").hidden=!on;
+  }
+  function logout(){token=null;saveSession(null);leads=[];showPanel(false)}
+
+  $("login").addEventListener("submit",function(e){
+    e.preventDefault();
+    var m=$("loginMsg"); m.textContent="";
+    if(!URL_||!KEY){m.textContent="Sistema não configurado (variáveis de ambiente).";return}
+    $("entrar").disabled=true;
+    fetch(URL_+"/auth/v1/token?grant_type=password",{method:"POST",headers:headers(),
+      body:JSON.stringify({email:$("email").value.trim(),password:$("senha").value})})
+    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+    .then(function(x){
+      if(!x.ok||!x.j.access_token){m.textContent="E-mail ou senha incorretos.";return}
+      token=x.j.access_token;saveSession({t:token});$("senha").value="";showPanel(true);carregar();
+    }).catch(function(){m.textContent="Não foi possível conectar. Tente novamente."})
+    .then(function(){$("entrar").disabled=false});
+  });
+
+  function carregar(){
+    $("count").textContent="Carregando...";
+    fetch(URL_+"/rest/v1/leads?select=*&order=created_at.desc&limit=1000",{headers:headers(token)})
+    .then(function(r){
+      if(r.status===401||r.status===403){logout();$("loginMsg").textContent="Sessão expirada. Entre novamente.";throw 0}
+      return r.json();
+    }).then(function(j){leads=Array.isArray(j)?j:[];render()})
+    .catch(function(e){if(e!==0)$("count").textContent="Erro ao carregar os leads."});
+  }
+
+  function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
+
+  function render(){
+    var q=$("busca").value.trim().toLowerCase(), st=$("filtro").value;
+    var qd=q.replace(/\D/g,"");
+    var vis=leads.filter(function(l){
+      if(st&&l.status!==st)return false;
+      if(!q)return true;
+      return (l.nome||"").toLowerCase().indexOf(q)>-1||(l.email||"").toLowerCase().indexOf(q)>-1||
+        (qd&&(l.whatsapp||"").replace(/\D/g,"").indexOf(qd)>-1);
+    });
+    $("count").textContent=vis.length+" de "+leads.length+" lead"+(leads.length===1?"":"s");
+    var box=$("lista"); box.textContent="";
+    if(!vis.length){box.appendChild(el("p","empty","Nenhum lead encontrado."));return}
+    vis.forEach(function(l){
+      var c=el("article","lead"), top=el("div","lead-top"), left=el("div");
+      left.appendChild(el("strong",null,l.nome));
+      top.appendChild(left);
+      top.appendChild(el("span","date",new Date(l.created_at).toLocaleString("pt-BR")));
+      c.appendChild(top);
+      var row=el("div","row"), digits=(l.whatsapp||"").replace(/\D/g,"");
+      var wa=el("a",null,"WhatsApp: "+l.whatsapp); wa.href="https://wa.me/"+(digits.length<=11?"55"+digits:digits); wa.target="_blank"; wa.rel="noopener";
+      var ma=el("a",null,l.email); ma.href="mailto:"+l.email;
+      row.appendChild(wa);row.appendChild(ma);c.appendChild(row);
+      if(l.solucoes){var t=el("div","row");l.solucoes.split(",").forEach(function(s){if(s.trim())t.appendChild(el("span","tag",s.trim()))});c.appendChild(t)}
+      if(l.detalhes)c.appendChild(el("p","det",l.detalhes));
+      var act=el("div","lead-actions"), sel=el("select");
+      ["novo","contatado","fechado"].forEach(function(s){var o=el("option",null,s.charAt(0).toUpperCase()+s.slice(1));o.value=s;if(l.status===s)o.selected=true;sel.appendChild(o)});
+      sel.addEventListener("change",function(){mudar(l.id,sel.value,sel)});
+      var del=el("button","del","Apagar");del.type="button";
+      del.addEventListener("click",function(){if(confirm("Apagar este lead? Não tem como desfazer."))apagar(l.id)});
+      act.appendChild(sel);act.appendChild(del);c.appendChild(act);
+      box.appendChild(c);
+    });
+  }
+
+  function mudar(id,status,sel){
+    sel.disabled=true;
+    fetch(URL_+"/rest/v1/leads?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:Object.assign(headers(token),{Prefer:"return=minimal"}),body:JSON.stringify({status:status})})
+    .then(function(r){if(!r.ok)throw 0;leads.forEach(function(l){if(l.id===id)l.status=status})})
+    .catch(function(){alert("Não foi possível atualizar.");carregar()})
+    .then(function(){sel.disabled=false});
+  }
+  function apagar(id){
+    fetch(URL_+"/rest/v1/leads?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:Object.assign(headers(token),{Prefer:"return=minimal"})})
+    .then(function(r){if(!r.ok)throw 0;leads=leads.filter(function(l){return l.id!==id});render()})
+    .catch(function(){alert("Não foi possível apagar.")});
+  }
+
+  $("busca").addEventListener("input",render);
+  $("filtro").addEventListener("change",render);
+  $("atualizar").addEventListener("click",carregar);
+  $("sair").addEventListener("click",logout);
+
+  var s=loadSession(); if(s&&s.t&&URL_){token=s.t;showPanel(true);carregar()}
+})();
+</script>
+</body>
+</html>
