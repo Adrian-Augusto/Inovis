@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Mascote 3D gerenciando gráficos e métricas no sistema ERP">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="45%" r="68%">
+      <stop offset="0%" stop-color="#132e5c"/>
+      <stop offset="100%" stop-color="#040811"/>
+    </radialGradient>
+    <radialGradient id="cer2" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#e2ecfc"/>
+      <stop offset="100%" stop-color="#9bb6de"/>
+    </radialGradient>
+    <linearGradient id="cob2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <filter id="sh2" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="gl2" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#38bdf8" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" rx="16" fill="url(#bg2)"/>
+  <circle cx="410" cy="165" r="135" fill="#2563eb" opacity="0.14"/>
+
+  <!-- Big ERP Analytics Panel -->
+  <g filter="url(#sh2)">
+    <rect x="275" y="54" width="290" height="205" rx="16" fill="#0d192e" stroke="#2f528a" stroke-width="2"/>
+    <rect x="298" y="76" width="120" height="10" rx="5" fill="#93c5fd"/>
+    <!-- 3D Bars -->
+    <rect x="302" y="172" width="26" height="58" rx="6" fill="#1d4ed8"/>
+    <rect x="340" y="148" width="26" height="82" rx="6" fill="#2563eb"/>
+    <rect x="378" y="124" width="26" height="106" rx="6" fill="#3b82f6"/>
+    <rect x="416" y="98" width="26" height="132" rx="6" fill="#38bdf8" filter="url(#gl2)"/>
+    <!-- Donut -->
+    <circle cx="504" cy="148" r="36" fill="none" stroke="#182a47" stroke-width="14"/>
+    <circle cx="504" cy="148" r="36" fill="none" stroke="#4ade80" stroke-width="14" stroke-dasharray="165 230" stroke-linecap="round"/>
+    <text x="504" y="154" text-anchor="middle" fill="#fff" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="800">+82%</text>
+    <!-- Bottom KPI badge -->
+    <rect x="466" y="204" width="78" height="30" rx="15" fill="#123828" stroke="#4ade80"/>
+    <text x="505" y="224" text-anchor="middle" fill="#4ade80" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="800">LUCRO</text>
+  </g>
+
+  <!-- Shadow + Hover -->
+  <ellipse cx="185" cy="316" rx="68" ry="10" fill="#000" opacity="0.6"/>
+  <ellipse cx="185" cy="296" rx="28" ry="6" fill="#38bdf8" opacity="0.45" filter="url(#gl2)"/>
+
+  <!-- Mascot with Tablet -->
+  <g filter="url(#sh2)">
+    <rect x="142" y="192" width="86" height="92" rx="40" fill="url(#cer2)"/>
+    <!-- Tie/Badge accent for Manager Mascot -->
+    <path d="M185 206 L195 224 L185 248 L175 224 Z" fill="url(#cob2)"/>
+
+    <!-- Left arm holding tablet -->
+    <rect x="108" y="202" width="26" height="44" rx="13" transform="rotate(24 121 224)" fill="url(#cer2)"/>
+    <rect x="92" y="176" width="52" height="38" rx="8" transform="rotate(-12 118 195)" fill="#0d192e" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M103 200 L114 190 L122 195 L134 182" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Right arm pointing at chart -->
+    <rect x="234" y="180" width="46" height="24" rx="12" transform="rotate(-12 257 192)" fill="url(#cer2)"/>
+
+    <!-- Ear Cups -->
+    <rect x="115" y="114" width="18" height="40" rx="9" fill="url(#cob2)"/>
+    <rect x="237" y="114" width="18" height="40" rx="9" fill="url(#cob2)"/>
+
+    <!-- Head -->
+    <rect x="125" y="78" width="120" height="96" rx="44" fill="url(#cer2)"/>
+    <rect x="139" y="96" width="92" height="62" rx="28" fill="#061021" stroke="#3b82f6" stroke-width="1.5"/>
+    <path d="M150 105 C165 100, 198 100, 212 105" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.22"/>
+
+    <!-- Bright Round Expressive Eyes -->
+    <ellipse cx="166" cy="124" rx="8" ry="11" fill="#38bdf8" filter="url(#gl2)"/>
+    <ellipse cx="204" cy="124" rx="8" ry="11" fill="#38bdf8" filter="url(#gl2)"/>
+    <circle cx="168" cy="120" r="3" fill="#fff"/>
+    <circle cx="206" cy="120" r="3" fill="#fff"/>
+    <path d="M177 141 Q185 147 193 141" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
