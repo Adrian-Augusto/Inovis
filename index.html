@@ -822,7 +822,7 @@ document.getElementById("orcamento").addEventListener("submit", function(e){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){msg.textContent="Informe um e-mail válido.";return;}
   if(!CFG.SUPABASE_URL||!CFG.SUPABASE_ANON_KEY){msg.textContent="Envio indisponível no momento. Tente novamente mais tarde.";return;}
   btn.disabled=true; msg.className=""; msg.textContent="Enviando...";
-  fetch(CFG.SUPABASE_URL+"/rest/v1/leads",{
+  fetch(CFG.SUPABASE_URL+"/rest/v1/inovis_leads",{
     method:"POST",
     headers:{"apikey":CFG.SUPABASE_ANON_KEY,"Authorization":"Bearer "+CFG.SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
     body:JSON.stringify({nome:nome,whatsapp:f.whatsapp.value.trim(),email:mail,solucoes:escolhidos.join(", ")||null,detalhes:det||null})

@@ -113,7 +113,7 @@
 
   function carregar(){
     $("count").textContent="Carregando...";
-    fetch(URL_+"/rest/v1/leads?select=*&order=created_at.desc&limit=1000",{headers:headers(token)})
+    fetch(URL_+"/rest/v1/inovis_leads?select=*&order=created_at.desc&limit=1000",{headers:headers(token)})
     .then(function(r){
       if(r.status===401||r.status===403){logout();$("loginMsg").textContent="Sessão expirada. Entre novamente.";throw 0}
       return r.json();
@@ -159,13 +159,13 @@
 
   function mudar(id,status,sel){
     sel.disabled=true;
-    fetch(URL_+"/rest/v1/leads?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:Object.assign(headers(token),{Prefer:"return=minimal"}),body:JSON.stringify({status:status})})
+    fetch(URL_+"/rest/v1/inovis_leads?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:Object.assign(headers(token),{Prefer:"return=minimal"}),body:JSON.stringify({status:status})})
     .then(function(r){if(!r.ok)throw 0;leads.forEach(function(l){if(l.id===id)l.status=status})})
     .catch(function(){alert("Não foi possível atualizar.");carregar()})
     .then(function(){sel.disabled=false});
   }
   function apagar(id){
-    fetch(URL_+"/rest/v1/leads?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:Object.assign(headers(token),{Prefer:"return=minimal"})})
+    fetch(URL_+"/rest/v1/inovis_leads?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:Object.assign(headers(token),{Prefer:"return=minimal"})})
     .then(function(r){if(!r.ok)throw 0;leads=leads.filter(function(l){return l.id!==id});render()})
     .catch(function(){alert("Não foi possível apagar.")});
   }
