@@ -7,9 +7,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<title>Inovis Tech | Sistemas Sob Medida, Aplicativos e Automação para Empresas</title>
-<meta name="description" content="A Inovis Tech desenvolve sistemas sob medida, aplicativos mobile, web apps, automações e sites de alta performance para organizar e escalar sua empresa.">
-<meta name="keywords" content="Inovis Tech, desenvolvimento de sistemas, criação de aplicativos, desenvolvimento de software, sistema sob medida, app mobile, criação de sites, tecnologia, automação, software house">
+<title>Inovis Tech | Sistemas Sob Medida, Aplicativos, IA e Automação para Empresas</title>
+<meta name="description" content="A Inovis Tech desenvolve sistemas sob medida, aplicativos mobile, web apps, inteligência artificial (IA), automações e sites de alta performance para organizar e escalar sua empresa.">
+<meta name="keywords" content="Inovis Tech, desenvolvimento de sistemas, criação de aplicativos, desenvolvimento de software, sistema sob medida, app mobile, criação de sites, tecnologia, inteligência artificial, IA, chatbot, automação, software house">
 <meta name="author" content="Inovis Tech">
 <meta name="robots" content="index, follow">
 
@@ -25,7 +25,7 @@
   "name": "Inovis Tech",
   "description": "Desenvolvimento de sistemas sob medida, aplicativos mobile, automação de processos e sites de alta conversão.",
   "areaServed": "BR",
-  "knowsAbout": ["Desenvolvimento de sistemas", "Aplicativos mobile", "Web apps", "Sites", "Automação de processos"]
+  "knowsAbout": ["Desenvolvimento de sistemas", "Aplicativos mobile", "Web apps", "Sites", "Automação de processos", "Inteligência artificial"]
 }
 </script>
 
@@ -185,6 +185,55 @@
     .hero-actions .btn{width:100%}
     form{padding:18px}
   }
+
+  /* ===== Visual clean, preto e moderno (override) ===== */
+  :root{--bg:#000;--soft:#000;--card:#0a0a0a;--line:#1a1a1a;--muted:#8b93a1}
+  body{background:#000}
+  #scroll-progress{height:2px;box-shadow:none}
+  header{background:#000;border-bottom:1px solid #111;backdrop-filter:none}
+  header .wrap{flex-wrap:nowrap;min-height:60px}
+  .logoimg{height:34px;width:auto;mix-blend-mode:screen}
+  .menu-toggle{background:transparent;border:1px solid #222;min-width:44px;min-height:44px}
+  .hero{background:#000;border-bottom:0;padding:56px 0 40px}
+  .hero::before{background-image:none;background:radial-gradient(60% 50% at 50% 0%,rgba(59,130,246,.16),transparent 70%)}
+  .eyebrow{font-size:.7rem;padding:5px 12px;background:transparent;border:1px solid #1f2a3d;color:#9db4d6;letter-spacing:.08em}
+  h1{letter-spacing:-.03em;font-weight:700;text-shadow:none}
+  .grad-text{background:linear-gradient(120deg,#fff 30%,#7db3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:1rem;color:var(--muted)}
+  .btn{border-radius:12px;box-shadow:none;background:#2563eb}
+  .btn:hover{box-shadow:0 8px 24px rgba(37,99,235,.35)}
+  .btn.alt{background:transparent;border:1px solid #2a2a2a;color:#e5e7eb}
+  .btn.alt:hover{background:#111;border-color:#3b82f6}
+  .hero-points{display:grid;grid-template-columns:1fr;gap:8px;font-size:.88rem}
+  .hero-media{border:1px solid #161616;border-radius:20px;background:#050505;box-shadow:none}
+  .hero-media:hover{border-color:#2a3b57;box-shadow:none}
+  section{padding:72px 0}
+  .alt-bg{background:#000;border-top:1px solid #101010;border-bottom:1px solid #101010}
+  h2{font-weight:700;letter-spacing:-.025em}
+  .card{background:#050505;border:1px solid #151515;border-radius:20px;padding:14px}
+  .card:hover{transform:none;border-color:#2a3b57;box-shadow:none}
+  .card-media{border:0;border-radius:14px;background:#000}
+  .card h3{font-size:1.1rem}
+  .tag{background:transparent;border:1px solid #1f2a3d;color:#9db4d6}
+  .card-cta{background:transparent;border:1px solid #1f1f1f;color:#cbd5e1;border-radius:12px}
+  .card-cta:hover{background:#0f0f0f;border-color:#3b82f6;color:#fff}
+  .steps li{background:#050505;border:1px solid #151515;border-radius:18px}
+  .steps li:hover{transform:none;border-color:#2a3b57}
+  form{background:#050505;border:1px solid #151515;box-shadow:none;border-radius:20px}
+  input,textarea{background:#000;border:1px solid #1f1f1f}
+  .chip{background:#000;border-color:#1f1f1f}
+  dialog{background:#0a0a0a;border:1px solid #1f1f1f}
+  footer{border-top:1px solid #101010}
+  @media(max-width:520px){
+    .hero{padding:36px 0 28px}
+    h1{font-size:2rem;line-height:1.12}
+    .hero p{margin:14px 0 22px}
+    .eyebrow{margin-bottom:14px}
+    .hero-actions{gap:10px}
+    section{padding:52px 0}
+    .interactive-hint{display:none}
+    .card{padding:12px}
+  }
 </style>
 </head>
 <body>
@@ -209,7 +258,7 @@
     <div class="wrap hero-grid">
       <div class="reveal in">
         <span class="eyebrow"><i></i> Tecnologia sob medida para empresas</span>
-        <h1 id="titulo-principal"><span class="grad-text">Sistemas, aplicativos e automações</span> que fazem sua empresa produzir mais</h1>
+        <h1 id="titulo-principal"><span class="grad-text">Sistemas, aplicativos, IA e mais</span> para sua empresa crescer</h1>
         <p>A Inovis Tech desenvolve softwares, apps e sites de alta performance para eliminar planilhas manuais, centralizar sua operação e acelerar suas vendas.</p>
         <div class="hero-actions">
           <a class="btn" href="#contato">Solicitar orçamento</a>
@@ -386,9 +435,9 @@
             </svg>
             <span class="interactive-hint">Interagir</span>
           </figure>
-          <span class="tag">Automação</span>
-          <h3>Automação e integrações</h3>
-          <p>Conecte sistemas, APIs, WhatsApp e planilhas para eliminar tarefas repetitivas, reduzir erros operacionais e ganhar horas toda semana.</p>
+          <span class="tag">IA e Automação</span>
+          <h3>IA, automações e integrações</h3>
+          <p>Use inteligência artificial, chatbots e integrações com WhatsApp, APIs e planilhas para eliminar tarefas repetitivas, reduzir erros operacionais e ganhar horas toda semana.</p>
           <button type="button" class="card-cta" data-service="Automação">Ver detalhes e incluir <span>&rarr;</span></button>
         </article>
 
@@ -631,7 +680,7 @@
           <span class="field-label">Tipo de solução (toque para marcar)</span>
           <div class="chip-group" role="group" aria-label="Tipo de solução">
             <button type="button" class="chip" aria-pressed="false" data-value="Sistema de Gestão">Sistema de Gestão</button>
-            <button type="button" class="chip" aria-pressed="false" data-value="Automação">Automação</button>
+            <button type="button" class="chip" aria-pressed="false" data-value="Automação">IA e Automação</button>
             <button type="button" class="chip" aria-pressed="false" data-value="Software Sob Medida">Sob Medida</button>
             <button type="button" class="chip" aria-pressed="false" data-value="App Mobile">App Mobile</button>
             <button type="button" class="chip" aria-pressed="false" data-value="Web App">Web App</button>
